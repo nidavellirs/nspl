@@ -53,10 +53,15 @@
                - jackson 2 (com.fasterxml compat; still pulled transitively, e.g. AWS SDK):
                  BOM 2.21.5 is behind the same set, fixed in 2.21.6/2.21.7.
                - tomcat: BOM 11.0.24 has three CRITICALs - CVE-2026-65182/65905/68525
-                 (security-constraint / FORM / DIGEST auth bypass) - fixed in 11.0.25. -->
+                 (security-constraint / FORM / DIGEST auth bypass) - fixed in 11.0.25.
+               - httpcore5: BOM 5.3.6 is HIGH - CVE-2026-54399 (HTTP/1.1 header DoS) and
+                 CVE-2026-54428 (HTTP/2 HPACK DoS) - fixed in 5.4.3. Pulled in fleet-wide by the
+                 Spring Cloud config client (httpclient5) and by config-server's jgit; this one
+                 property manages both httpcore5 artifacts. -->
         <jackson-bom.version>3.1.7</jackson-bom.version>
         <jackson-2-bom.version>2.21.7</jackson-2-bom.version>
         <tomcat.version>11.0.25</tomcat.version>
+        <httpcore5.version>5.4.3</httpcore5.version>
     </properties>
 
     <!--DEPENDENCIES CONFIGURATION-->
